@@ -12,9 +12,9 @@ var k8sRegistry string = "k8s.gcr.io"
 var gcrRegistry string = "gcr.io"
 var quayRegistry string = "quay.io"
 
-var k8sMirror string = "gcr.azk8s.cn/google_containers"
-var gcrMirror string = "gcr.azk8s.cn"
-var quayMirror string = "quay.azk8s.cn"
+var k8sMirror string = "mirror.gcr.io"
+var gcrMirror string = "mirror.gcr.io"
+var quayMirror string = "quay.io"
 
 var pullCmd = &cobra.Command{
 	Use:   "pull",
@@ -43,8 +43,10 @@ var pullCmd = &cobra.Command{
 		pull(targetImageName)
 
 		if k8s || gcr || quay {
-			tag(targetImageName + " " + sourceImageName)
-			rmi(targetImageName)
+			if targetImageName != sourceImageName {
+				tag(targetImageName + " " + sourceImageName)
+				rmi(targetImageName)
+			}
 		}
 	},
 }
